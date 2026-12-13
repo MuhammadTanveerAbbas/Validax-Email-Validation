@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://i.postimg.cc/bYmcfSTr/Validax.png" alt="Validax Logo" />
+  <img src="assets/images/Email-icon.png" alt="Validax Logo" width="96" />
 </div>
 
 <div align="center">

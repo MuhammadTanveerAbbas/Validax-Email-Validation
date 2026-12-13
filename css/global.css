@@ -170,29 +170,27 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
 }
 
 .nav {
   width: 100%;
-  max-width: 100%;
+  max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   min-height: 64px;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding: 0 var(--gutter);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  line-height: 1;
   text-decoration: none;
   color: var(--text);
   font-weight: 700;
@@ -201,10 +199,11 @@ code {
 }
 
 .brand img {
-  width: clamp(28px, 3.5vw, 36px);
-  height: clamp(28px, 3.5vw, 36px);
+  display: block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
-  border-radius: 0.4rem;
 }
 
 .nav-links {
@@ -247,29 +246,42 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   height: 38px;
-  padding: 0 0.75rem;
-  border-radius: var(--radius-sm);
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
   color: var(--text-soft);
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: background 0.15s ease, color 0.15s ease;
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-link svg {
+  flex-shrink: 0;
 }
 
 .icon-link:hover {
   background: var(--surface-strong);
+  border-color: var(--border-strong);
   color: var(--text);
 }
 
 .nav-text {
-  display: none;
+  display: inline;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 480px) {
   .nav-text {
-    display: inline;
+    display: none;
+  }
+
+  .icon-link {
+    width: 38px;
+    padding: 0;
   }
 }
 
@@ -1261,11 +1273,11 @@ select:focus {
 .footer-inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 2rem var(--gutter);
+  padding: 2rem var(--gutter) 1.5rem;
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 2rem;
+  align-items: start;
+  gap: 1.5rem 2rem;
 }
 
 .footer-brand {
@@ -1276,7 +1288,11 @@ select:focus {
 
 .footer-brand .brand {
   font-size: 1rem;
-  margin-bottom: 0.25rem;
+}
+
+.footer-brand .brand img {
+  width: 28px;
+  height: 28px;
 }
 
 .footer-tagline {
@@ -1287,31 +1303,32 @@ select:focus {
 }
 
 .footer-made {
-  display: none;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
-.footer-nav {
-  display: none;
+.footer-made a {
+  color: var(--text-soft);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.footer-col {
-  display: none;
-}
-
-.footer-col-title {
-  display: none;
-}
-
-.footer-col a {
-  display: none;
+.footer-made a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-bottom {
-  display: none;
-}
-
-.footer-bottom p { 
-  margin: 0; 
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
 }
 
 .footer-social {
@@ -1323,15 +1340,26 @@ select:focus {
 .footer-social a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
   height: 38px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
   color: var(--muted);
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 0.875rem;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.footer-social a i {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.footer-social a span {
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .footer-social a:hover {
@@ -1341,45 +1369,45 @@ select:focus {
 }
 
 .footer-copyright {
-  grid-column: 1 / -1;
+  margin: 0;
   font-size: 0.8rem;
   color: var(--muted);
-  margin: 0;
-  text-align: center;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
-  .footer-inner { 
+  .footer-inner {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
     padding: 1.5rem var(--gutter);
   }
-  
-  .footer-brand { 
+
+  .footer-brand {
     align-items: center;
   }
-  
+
   .footer-tagline {
     text-align: center;
   }
-  
+
   .footer-social {
     justify-content: center;
+    flex-wrap: wrap;
   }
-  
-  .footer-copyright {
+
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
     padding-top: 1rem;
   }
 }
 
 @media (max-width: 480px) {
   .footer-social a {
-    width: 36px;
-    height: 36px;
-    font-size: 0.9rem;
+    height: 34px;
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
   }
 }
 

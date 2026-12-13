@@ -5,15 +5,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Validax checks email syntax, MX records, disposable domains, role accounts and typos in the browser. Optional SMTP mailbox verification." />
+  <meta property="og:title" content="Validax - Email Validation" />
+  <meta property="og:description" content="Validate emails instantly. No signup. No backend." />
+  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Validax - Email Validation" />
+  <meta name="twitter:description" content="Validate emails instantly. No signup. No backend." />
+  <meta name="twitter:image" content="assets/images/og-image.png" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- CSP fallback for static hosting. When server.js serves the page it sends a stricter header (and keeps the deep-check key off the browser). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://dns.google https://cloudflare-dns.com https://disify.com https://api.usercheck.com https://api.mailcheck.ai https://open.kickbox.com; base-uri 'none'; form-action 'self'; object-src 'none'" />
   <link rel="stylesheet" href="css/global.css" />
-  <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/image.webp" />
-  <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/image.webp" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/image.webp" />
-  <link rel="shortcut icon" href="assets/images/image.webp" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/Email-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Email-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/Email-icon.png" />
+  <link rel="shortcut icon" href="assets/images/Email-icon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <title>Validax - Email Validation</title>
 </head>
@@ -24,7 +32,7 @@
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="index.html">
-        <img src="assets/images/Email.png" alt="" width="32" height="32" />
+        <img src="assets/images/Email-icon.png" alt="" width="32" height="32" />
         <span>Validax</span>
       </a>
       <div class="nav-actions">
@@ -32,7 +40,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.8-.26.8-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.2.69.81.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
           </svg>
-          <span class="nav-text">Repo</span>
+          <span class="nav-text">GitHub Repo</span>
         </a>
       </div>
     </nav>
@@ -40,7 +48,7 @@
 
   <main id="main">
     <section class="hero">
-      <span class="eyebrow">Email validation</span>
+      <span class="eyebrow"><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i> Email validation</span>
       <h1>Check an email before you trust it</h1>
       <p class="lede">
         Checks syntax, MX, disposable emails, role accounts, and typos in-browser. Optional SMTP verification runs server-side, keeping your API key secure.
@@ -273,16 +281,6 @@
           <a href="https://github.com/validatorjs/validator.js" target="_blank" rel="noopener noreferrer">GitHub repository</a>
         </article>
 
-        <article class="card api-card">
-          <header>
-            <h3>Abstract Email Validation</h3>
-            <span class="tag">Key required</span>
-          </header>
-          <p class="what">Validates syntax, MX records, SMTP deliverability and free/disposable provider detection. Well-documented REST API.</p>
-          <p class="meta">emailvalidation.abstractapi.com/v1</p>
-          <a href="https://www.abstractapi.com/api/email-verification-validation-api" target="_blank" rel="noopener noreferrer">abstractapi.com</a>
-        </article>
-      </div>
     </section>
 
     <section class="section" aria-labelledby="limits-title">
@@ -353,17 +351,20 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/images/Email.png" alt="" width="28" height="28" />
+          <img src="assets/images/Email-icon.png" alt="" width="28" height="28" />
           <span>Validax</span>
         </a>
         <p class="footer-tagline">Free email validation, no signup required.</p>
       </div>
       <div class="footer-social">
-        <a href="https://www.linkedin.com/in/muhammadtanveerabbas/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/MuhammadTanveerAbbas" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-        <a href="https://x.com/m_tanveerabbas" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/muhammadtanveerabbas/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+        <a href="https://github.com/MuhammadTanveerAbbas" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+        <a href="https://x.com/m_tanveerabbas" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
       </div>
-      <p class="footer-copyright">Copyright <span id="year">2026</span> Validax. MIT License.</p>
+      <div class="footer-bottom">
+        <p class="footer-copyright">Copyright <span id="year">2026</span> Validax. MIT License.</p>
+        <p class="footer-made">Built by <a href="https://tanveer-v1-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">Tanveer</a></p>
+      </div>
     </div>
   </footer>
 

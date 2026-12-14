@@ -71,7 +71,7 @@ HTML5 • CSS3 • JavaScript • Web3Forms API • emailvalidation.io API
 
 ---
 
-<div align="center">
+<div>
 
 Designed and Developed with 🧠 by **Muhammad Tanveer Abbas** 🌟
 

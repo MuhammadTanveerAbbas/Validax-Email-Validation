@@ -5,25 +5,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Validax checks email syntax, MX records, disposable domains, role accounts and typos in the browser. Optional SMTP mailbox verification." />
-  <meta property="og:title" content="Validax - Email Validation" />
-  <meta property="og:description" content="Validate emails instantly. No signup. No backend." />
-  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta name="author" content="Muhammad Tanveer Abbas" />
+  <meta name="publisher" content="Muhammad Tanveer Abbas" />
+  <link rel="canonical" href="https://validax.netlify.app/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Validax" />
+  <meta property="og:title" content="Validax - Email Validation" />
+  <meta property="og:description" content="Check email syntax, DNS, disposable domains and typos in the browser. Optional SMTP mailbox check." />
+  <meta property="og:url" content="https://validax.netlify.app/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://validax.netlify.app/assets/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Check email syntax, DNS, reputation and mailboxes" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Validax - Email Validation" />
-  <meta name="twitter:description" content="Validate emails instantly. No signup. No backend." />
-  <meta name="twitter:image" content="assets/images/og-image.png" />
+  <meta name="twitter:description" content="Check email syntax, DNS, disposable domains and typos in the browser. Optional SMTP mailbox check." />
+  <meta name="twitter:image" content="https://validax.netlify.app/assets/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Check email syntax, DNS, reputation and mailboxes" />
+  <meta name="twitter:site" content="@m_tanveerabbas" />
+  <meta name="twitter:creator" content="@m_tanveerabbas" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- CSP fallback for static hosting. When server.js serves the page it sends a stricter header (and keeps the deep-check key off the browser). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://dns.google https://cloudflare-dns.com https://disify.com https://api.usercheck.com https://api.mailcheck.ai https://open.kickbox.com; base-uri 'none'; form-action 'self'; object-src 'none'" />
   <link rel="stylesheet" href="css/global.css" />
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/Email-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Email-icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/Email-icon.png" />
-  <link rel="shortcut icon" href="assets/images/Email-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon-180.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <title>Validax - Email Validation</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://validax.netlify.app/#website",
+          "url": "https://validax.netlify.app/",
+          "name": "Validax",
+          "description": "Email validation with DNS, reputation and SMTP.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://validax.netlify.app/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://validax.netlify.app/#person",
+          "name": "Muhammad Tanveer Abbas",
+          "url": "https://muhammadtanveerabbas.vercel.app",
+          "sameAs": [
+            "https://github.com/MuhammadTanveerAbbas",
+            "https://www.linkedin.com/in/muhammadtanveerabbas/",
+            "https://x.com/m_tanveerabbas",
+            "https://muhammadtanveerabbas.vercel.app/"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://validax.netlify.app/#app",
+          "name": "Validax",
+          "url": "https://validax.netlify.app/",
+          "description": "Checks email syntax, MX records, disposable domains, role accounts and typos in the browser, with an optional SMTP mailbox check through a server proxy.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@id": "https://validax.netlify.app/#person" }
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
@@ -71,7 +123,7 @@
           <label for="emailInput">Email address</label>
           <div class="form-row">
             <input type="email" id="emailInput" name="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" maxlength="254" required />
-            <button class="btn" type="submit" id="validateBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Validate</button>
+            <button class="btn" type="submit" id="validateBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span id="validateLabel">Validate</span></button>
           </div>
           <p class="hint" id="liveHint" role="status" aria-live="polite">
             Local checks run instantly, then DNS and reputation lookups.
@@ -89,7 +141,7 @@
         </div>
       </form>
 
-      <div class="badges" id="examples" style="justify-content: flex-start; margin-top: 1rem;">
+      <div class="badges badges-start" id="examples">
         <button class="chip" type="button" data-email="john.doe@gmail.com">john.doe@gmail.com</button>
         <button class="chip" type="button" data-email="support@github.com">support@github.com</button>
         <button class="chip" type="button" data-email="user@mailinator.com">user@mailinator.com</button>
@@ -112,7 +164,7 @@
           <span>Confidence score</span>
           <span class="score-value" id="scoreValue">0 / 100</span>
         </div>
-        <div class="score-bar" role="progressbar" aria-labelledby="scoreValue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scoreBar">
+        <div class="score-bar" role="progressbar" aria-label="Confidence score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scoreBar">
           <div class="score-fill" id="scoreFill"></div>
         </div>
       </div>
@@ -302,7 +354,7 @@
             <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
           </div>
           <h3>Rate limits</h3>
-          <p>The server enforces per-IP and daily caps for deep checks and contact. Browser limits are only courtesy guards.</p>
+          <p>The server enforces per-IP, daily and monthly caps for deep checks. Browser limits are only courtesy guards.</p>
         </article>
 
         <article class="card security-card">
@@ -339,6 +391,66 @@
       </div>
     </section>
 
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-title">
+        <h2 id="about-title">About Validax</h2>
+        <p>Who made it, what it costs, and where your data goes.</p>
+      </div>
+      <div class="panel about-panel">
+        <div class="about-layout">
+          <div class="about-main">
+            <span class="about-kicker"><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i> Open source tool</span>
+            <h3>Built for fast, private email checks</h3>
+            <p class="about-lead">Validax is a free email validation tool by <a href="https://muhammadtanveerabbas.vercel.app/" target="_blank" rel="noopener noreferrer">Muhammad Tanveer Abbas</a>. Use it to reject typos and throwaway inboxes at signup, or to clean a list before sending.</p>
+            <p class="about-body">Syntax, DNS and reputation checks run in your browser, with each report cached there for 24 hours. The site's server is only called when you ask for the optional SMTP mailbox check.</p>
+            <div class="about-flow" aria-label="Validation data flow">
+              <span class="about-step"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Browser checks</span>
+              <i class="fa-solid fa-arrow-right about-arrow" aria-hidden="true"></i>
+              <span class="about-step"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> 24h local cache</span>
+              <i class="fa-solid fa-arrow-right about-arrow" aria-hidden="true"></i>
+              <span class="about-step is-optional"><i class="fa-solid fa-server" aria-hidden="true"></i> Optional SMTP</span>
+            </div>
+          </div>
+          <div class="about-aside">
+            <h3 class="about-aside-title">At a glance</h3>
+            <dl class="about-facts">
+              <div class="about-fact">
+                <span class="about-fact-icon" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+                <div>
+                  <dt>Cost</dt>
+                  <dd>Free, no account</dd>
+                </div>
+              </div>
+              <div class="about-fact">
+                <span class="about-fact-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                <div>
+                  <dt>Your data</dt>
+                  <dd>No server database</dd>
+                </div>
+              </div>
+              <div class="about-fact">
+                <span class="about-fact-icon" aria-hidden="true"><i class="fa-brands fa-github"></i></span>
+                <div>
+                  <dt>Code</dt>
+                  <dd><a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation" target="_blank" rel="noopener noreferrer">MIT open source on GitHub</a></dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div class="about-footer">
+          <p class="about-footer-copy">
+            <strong>Questions or bugs?</strong>
+            <span>Report an issue or reach out directly.</span>
+          </p>
+          <div class="about-actions">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/issues" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Open an issue</a>
+            <a class="btn btn-secondary btn-sm" href="mailto:muhammadtanveerabbas.dev@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email author</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <noscript>
       <div class="panel section">
         <h2>JavaScript is required</h2>
@@ -363,7 +475,7 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-copyright">Copyright <span id="year">2026</span> Validax. MIT License.</p>
-        <p class="footer-made">Built by <a href="https://tanveer-v1-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer">Tanveer</a></p>
+        <p class="footer-made">Built by <a href="https://muhammadtanveerabbas.vercel.app/" target="_blank" rel="noopener noreferrer">Tanveer</a></p>
       </div>
     </div>
   </footer>

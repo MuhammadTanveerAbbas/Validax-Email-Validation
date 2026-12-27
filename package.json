@@ -4,14 +4,21 @@
   "private": true,
   "description": "Email validation tool with a small secure Node proxy for paid API calls.",
   "license": "MIT",
+  "author": "Muhammad Tanveer Abbas",
+  "homepage": "https://validax.netlify.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/issues"
+  },
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check javascript/config.js && node --check javascript/validation.js && node --check javascript/global.js && node --check javascript/contact.js"
-  },
-  "dependencies": {
-    "dotenv": "^16.4.5"
+    "check": "node --check server.js && node --check javascript/config.js && node --check javascript/validation.js && node --check javascript/global.js",
+    "test": "node --test tests/"
   }
 }

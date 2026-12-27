@@ -56,41 +56,6 @@
   const year = $("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  const navToggle = $("navToggle");
-  const navLinks = $("navLinks");
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(open));
-    });
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        navLinks.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-  const copyButton = $("copyButton");
-  if (copyButton) {
-    const address = copyButton.dataset.email || "muhammadtanveerabbas.dev@gmail.com";
-    const message = $("copyMessage");
-    copyButton.addEventListener("click", async () => {
-      const ok = await copyText(address);
-      if (!ok) {
-        showToast("Could not copy. Select the address manually.");
-        return;
-      }
-      copyButton.textContent = "Copied!";
-      if (message) message.classList.add("visible");
-      showToast("Email copied to clipboard");
-      setTimeout(() => {
-        copyButton.textContent = "Copy email";
-        if (message) message.classList.remove("visible");
-      }, 2500);
-    });
-  }
-
   // ---------------------------------------------------------------------
   // Validator
   // ---------------------------------------------------------------------
@@ -101,6 +66,7 @@
   const emailInput = $("emailInput");
   const deepCheck = $("deepCheck");
   const validateBtn = $("validateBtn");
+  const validateLabel = $("validateLabel");
   const liveHint = $("liveHint");
   const statusLine = $("statusLine");
   const resultPanel = $("resultPanel");
@@ -282,7 +248,7 @@
 
     const deep = Boolean(deepCheck && deepCheck.checked);
     validateBtn.disabled = true;
-    validateBtn.textContent = "Checking";
+    if (validateLabel) validateLabel.textContent = "Checking";
     setLoading(deep ? "Running deep mailbox check..." : "Checking syntax, DNS and reputation...");
 
     try {
@@ -304,7 +270,7 @@
       }
     } finally {
       validateBtn.disabled = false;
-      validateBtn.textContent = "Validate";
+      if (validateLabel) validateLabel.textContent = "Validate";
     }
   }
 

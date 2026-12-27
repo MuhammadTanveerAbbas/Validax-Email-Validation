@@ -5,6 +5,8 @@
  * What it does:
  *   - Serves the static site with strict security headers and a tight CSP.
  *   - Proxies POST /api/verify  -> emailvalidation.io (keeps the key server-side).
+ *   - Enforces per-IP, daily and monthly caps on the paid proxy, plus a
+ *     hard cap on checks running at the same time.
  *   - Exposes GET /api/health for simple uptime checks.
  *   - Blocks .env, server.js, and package.json from static serving.
  *
@@ -19,7 +21,6 @@
 const http = require("node:http");
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const crypto = require("node:crypto");
 const { URL } = require("node:url");
 
 const ROOT = __dirname;
@@ -54,7 +55,11 @@ function loadEnvFile(filePath) {
 
 const PORT = toInt(process.env.PORT, 3000);
 const EMAIL_KEY = clean(process.env.EMAIL_VALIDATION_API_KEY);
-const DEEP_DAILY_CAP = toInt(process.env.DEEP_DAILY_CAP, 80);
+// The free emailvalidation.io tier is 100 credits per MONTH. A daily cap alone
+// can burn that in one day, so both windows are enforced.
+const DEEP_DAILY_CAP = toInt(process.env.DEEP_DAILY_CAP, 10);
+const DEEP_MONTHLY_CAP = toInt(process.env.DEEP_MONTHLY_CAP, 90);
+const MAX_CONCURRENT_CHECKS = toInt(process.env.MAX_CONCURRENT_CHECKS, 4);
 const TRUST_PROXY = isOn(process.env.TRUST_PROXY);
 const FORCE_HSTS = isOn(process.env.FORCE_HSTS);
 const EMAIL_API = "https://api.emailvalidation.io/v1/info";
@@ -63,7 +68,6 @@ const BODY_LIMIT = 16 * 1024;
 const UPSTREAM_TIMEOUT = 12000;
 const REQUEST_TIMEOUT = 20000;
 
-const ALLOWED_SERVICES = new Set(["website", "ecommerce", "portfolio", "blog", "custom"]);
 const EMAIL_RE =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
@@ -71,7 +75,8 @@ const RATE_RULES = {
   verify: {
     perIpMinute: { max: 3, windowMs: 60 * 1000 },
     perIpHour: { max: 15, windowMs: 60 * 60 * 1000 },
-    globalDay: { max: DEEP_DAILY_CAP, windowMs: 24 * 60 * 60 * 1000 }
+    globalDay: { max: DEEP_DAILY_CAP, windowMs: 24 * 60 * 60 * 1000 },
+    globalMonth: { max: DEEP_MONTHLY_CAP, windowMs: 30 * 24 * 60 * 60 * 1000 }
   }
 };
 
@@ -87,10 +92,13 @@ const MIME = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".md": "text/plain; charset=utf-8"
 };
 
 const hits = new Map();
+let activeChecks = 0;
 
 // ---------------------------------------------------------------------------
 // Utilities
@@ -137,29 +145,52 @@ function sweep(now) {
   }
 }
 
-function consume(rule, key) {
-  const now = Date.now();
-  sweep(now);
+function peek(rule, key, now) {
+  const state = hits.get(key);
+  if (!state || state.resetAt <= now) return { ok: true };
+  if (state.count >= rule.max) {
+    return { ok: false, retryAfter: Math.max(1, Math.ceil((state.resetAt - now) / 1000)) };
+  }
+  return { ok: true };
+}
+
+function commit(rule, key, now) {
   let state = hits.get(key);
   if (!state || state.resetAt <= now) {
     state = { count: 0, resetAt: now + rule.windowMs };
   }
-  if (state.count >= rule.max) {
-    hits.set(key, state);
-    return { ok: false, retryAfter: Math.max(1, Math.ceil((state.resetAt - now) / 1000)) };
-  }
   state.count += 1;
   hits.set(key, state);
-  return { ok: true, remaining: rule.max - state.count };
+}
+
+function consume(rule, key) {
+  const now = Date.now();
+  sweep(now);
+  const result = peek(rule, key, now);
+  if (!result.ok) return result;
+  commit(rule, key, now);
+  return { ok: true, remaining: rule.max - (hits.get(key) || {}).count };
+}
+
+function ruleKey(group, name, ip) {
+  // "global" rules share one counter for every visitor; the rest are per IP.
+  return name.startsWith("global") ? `${group}:${name}` : `${group}:${name}:${ip}`;
 }
 
 function checkRules(group, ip) {
   const rules = RATE_RULES[group];
   if (!rules) return { ok: true };
-  for (const [name, rule] of Object.entries(rules)) {
-    const key = name === "globalDay" ? `${group}:${name}` : `${group}:${name}:${ip}`;
-    const result = consume(rule, key);
+  const now = Date.now();
+  sweep(now);
+
+  const entries = Object.entries(rules);
+  // Check every rule first, so a rejected request does not consume the others.
+  for (const [name, rule] of entries) {
+    const result = peek(rule, ruleKey(group, name, ip), now);
     if (!result.ok) return { ok: false, retryAfter: result.retryAfter, scope: name };
+  }
+  for (const [name, rule] of entries) {
+    commit(rule, ruleKey(group, name, ip), now);
   }
   return { ok: true };
 }
@@ -194,7 +225,8 @@ function securityHeaders(req) {
     "form-action 'self'",
     "img-src 'self' data:",
     "script-src 'self'",
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
+    "font-src 'self' https://cdnjs.cloudflare.com",
     "connect-src 'self' https://dns.google https://cloudflare-dns.com https://disify.com https://api.usercheck.com https://api.mailcheck.ai https://open.kickbox.com",
     "upgrade-insecure-requests"
   ].join("; ");
@@ -280,6 +312,15 @@ async function handleVerify(req, res) {
   if (req.method !== "POST") return reject(res, req, 405, "Method not allowed.", { Allow: "POST" });
   if (!isSameOrigin(req)) return reject(res, req, 403, "Cross-origin requests are not allowed.");
 
+  if (!EMAIL_KEY) {
+    return reject(res, req, 503, "Deep mailbox check is not configured on this server.");
+  }
+
+  // Validate the body first so malformed requests never consume the quota.
+  const body = await readBody(req);
+  const email = isEmail(body && body.email);
+  if (!email) return reject(res, req, 400, "A valid email address is required.");
+
   const ip = clientIp(req);
   const limited = checkRules("verify", ip);
   if (!limited.ok) {
@@ -288,13 +329,11 @@ async function handleVerify(req, res) {
     });
   }
 
-  if (!EMAIL_KEY) {
-    return reject(res, req, 503, "Deep mailbox check is not configured on this server.");
+  if (activeChecks >= MAX_CONCURRENT_CHECKS) {
+    return reject(res, req, 429, "Too many checks in progress. Try again in a moment.", {
+      "Retry-After": "5"
+    });
   }
-
-  const body = await readBody(req);
-  const email = isEmail(body.email);
-  if (!email) return reject(res, req, 400, "A valid email address is required.");
 
   const upstream = new URL(EMAIL_API);
   upstream.searchParams.set("apikey", EMAIL_KEY);
@@ -302,6 +341,7 @@ async function handleVerify(req, res) {
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT);
+  activeChecks += 1;
   try {
     const response = await fetch(upstream, {
       method: "GET",
@@ -334,72 +374,7 @@ async function handleVerify(req, res) {
   } catch (error) {
     reject(res, req, 502, "The mailbox service timed out or is unavailable.");
   } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function handleContact(req, res) {
-  if (req.method !== "POST") return reject(res, req, 405, "Method not allowed.", { Allow: "POST" });
-  if (!isSameOrigin(req)) return reject(res, req, 403, "Cross-origin requests are not allowed.");
-
-  const ip = clientIp(req);
-  const limited = checkRules("contact", ip);
-  if (!limited.ok) {
-    return reject(res, req, 429, "Too many messages. Try again later.", {
-      "Retry-After": String(limited.retryAfter)
-    });
-  }
-
-  if (!WEB3_KEY) {
-    return reject(res, req, 503, "Contact delivery is not configured on this server.");
-  }
-
-  const body = await readBody(req);
-
-  // Honeypot: bots that fill it get a silent "success".
-  if (clean(body.website) || clean(body.botcheck)) {
-    return json(res, req, 200, { ok: true, accepted: true });
-  }
-
-  const name = clean(body.name).slice(0, 80);
-  const email = isEmail(body.email);
-  const service = ALLOWED_SERVICES.has(clean(body.service).toLowerCase())
-    ? clean(body.service).toLowerCase()
-    : "website";
-  const message = clean(body.message).slice(0, 2000);
-
-  if (name.length < 2) return reject(res, req, 400, "A name is required.");
-  if (!email) return reject(res, req, 400, "A valid email address is required.");
-  if (message.length < 10) return reject(res, req, 400, "The message is too short.");
-
-  const payload = {
-    access_key: WEB3_KEY,
-    from_name: "Validax contact form",
-    subject: `Validax contact: ${service}`,
-    name,
-    email,
-    replyto: email,
-    service,
-    message
-  };
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT);
-  try {
-    const response = await fetch(WEB3_API, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || data.success === false) {
-      return reject(res, req, 502, "The message could not be delivered.");
-    }
-    json(res, req, 200, { ok: true, delivered: true });
-  } catch (error) {
-    reject(res, req, 502, "The message service timed out or is unavailable.");
-  } finally {
+    activeChecks -= 1;
     clearTimeout(timer);
   }
 }
@@ -410,8 +385,9 @@ function handleHealth(req, res) {
     ok: true,
     service: "validax",
     deepCheckConfigured: Boolean(EMAIL_KEY),
-    contactConfigured: Boolean(WEB3_KEY),
-    deepDailyCap: DEEP_DAILY_CAP
+    deepDailyCap: DEEP_DAILY_CAP,
+    deepMonthlyCap: DEEP_MONTHLY_CAP,
+    maxConcurrentChecks: MAX_CONCURRENT_CHECKS
   });
 }
 
@@ -430,7 +406,8 @@ function safeFilePath(urlPath) {
 
   let relative = decoded === "/" ? "/index.html" : decoded;
   // Hide sensitive/server files even if someone asks for them.
-  const blocked = /(^|\/)(\.env|\.git|server\.js|package\.json|package-lock\.json|node_modules)(\/|$)/i;
+  // Block every .env variant (.env, .env.local, .env.production) plus server files.
+  const blocked = /(^|\/)(\.env(\.[a-z0-9_-]+)?|\.git|server\.js|package\.json|package-lock\.json|node_modules)(\/|$)/i;
   if (blocked.test(relative)) return null;
 
   const filePath = path.resolve(ROOT, "." + relative);
@@ -439,13 +416,31 @@ function safeFilePath(urlPath) {
   return filePath;
 }
 
+async function serveNotFound(req, res) {
+  const filePath = path.join(ROOT, "404.html");
+  try {
+    const stat = await fs.stat(filePath);
+    const body = req.method === "HEAD" ? null : await fs.readFile(filePath);
+    res.writeHead(404, {
+      ...securityHeaders(req),
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": String(stat.size),
+      "Cache-Control": "no-cache",
+      "X-Content-Type-Options": "nosniff"
+    });
+    res.end(body || undefined);
+  } catch (error) {
+    reject(res, req, 404, "Not found.");
+  }
+}
+
 async function serveStatic(req, res, urlPath) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     return reject(res, req, 405, "Method not allowed.", { Allow: "GET, HEAD" });
   }
 
   const filePath = safeFilePath(urlPath);
-  if (!filePath) return reject(res, req, 404, "Not found.");
+  if (!filePath) return serveNotFound(req, res);
 
   let stat;
   try {
@@ -455,7 +450,7 @@ async function serveStatic(req, res, urlPath) {
     }
   } catch (error) {
     if (urlPath === "/") return serveStatic(req, res, "/index.html");
-    return reject(res, req, 404, "Not found.");
+    return serveNotFound(req, res);
   }
 
   const ext = path.extname(filePath).toLowerCase();
@@ -478,37 +473,43 @@ async function serveStatic(req, res, urlPath) {
 // Server
 // ---------------------------------------------------------------------------
 
-const server = http.createServer(async (req, res) => {
-  req.setTimeout(REQUEST_TIMEOUT, () => {
+const server = http.createServer(
+  { requestTimeout: REQUEST_TIMEOUT, headersTimeout: 15000, keepAliveTimeout: 5000 },
+  async (req, res) => {
+    req.setTimeout(REQUEST_TIMEOUT, () => {
+      try {
+        req.destroy();
+      } catch (error) {
+        /* ignore */
+      }
+    });
+
+    const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+    const pathname = url.pathname;
+
     try {
-      req.destroy();
+      if (pathname === "/api/verify") return await handleVerify(req, res);
+      if (pathname === "/api/health") return handleHealth(req, res);
+      if (pathname.startsWith("/api/")) return reject(res, req, 404, "Not found.");
+      return await serveStatic(req, res, pathname);
     } catch (error) {
-      /* ignore */
+      const status = error && error.status ? error.status : 500;
+      if (status >= 500) {
+        // Keep internals out of the response.
+        console.error(`[${new Date().toISOString()}] ${req.method} ${pathname} -> ${status}`, error.message);
+      }
+      reject(res, req, status, status >= 500 ? "Internal server error." : error.message);
     }
-  });
-
-  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
-  const pathname = url.pathname;
-
-  try {
-    if (pathname === "/api/verify") return await handleVerify(req, res);
-    if (pathname === "/api/health") return handleHealth(req, res);
-    if (pathname.startsWith("/api/")) return reject(res, req, 404, "Not found.");
-    return await serveStatic(req, res, pathname);
-  } catch (error) {
-    const status = error && error.status ? error.status : 500;
-    if (status >= 500) {
-      // Keep internals out of the response.
-      console.error(`[${new Date().toISOString()}] ${req.method} ${pathname} -> ${status}`, error.message);
-    }
-    reject(res, req, status, status >= 500 ? "Internal server error." : error.message);
   }
-});
+);
+server.maxConnections = 256;
 
 if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`Validax listening on http://localhost:${PORT}`);
-    console.log(`Deep check configured: ${EMAIL_KEY ? "yes" : "no"} (daily cap ${DEEP_DAILY_CAP})`);
+    console.log(
+      `Deep check configured: ${EMAIL_KEY ? "yes" : "no"} (daily cap ${DEEP_DAILY_CAP}, monthly cap ${DEEP_MONTHLY_CAP})`
+    );
   });
 }
 

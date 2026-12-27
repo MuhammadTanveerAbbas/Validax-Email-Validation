@@ -1,0 +1,15 @@
+# Validax
+
+> Email validation tool that checks syntax, DNS records, disposable domains, role accounts and typos in the browser, with an optional SMTP mailbox check through a small Node proxy.
+
+## Pages
+
+- [Validax app](https://validax.netlify.app/): paste an email and get a scored report with a verdict, a typo suggestion and JSON output.
+- [GitHub repository](https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation): source code, setup steps and issue tracker.
+- [README](https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation#readme): features, architecture, API reference and limits.
+
+## APIs used
+
+- Google Public DNS over HTTPS and Cloudflare DNS over HTTPS for MX lookups.
+- Disify and UserCheck for keyless reputation data. MailCheck.ai and Kickbox Open are documented alternatives.
+- emailvalidation.io for optional SMTP mailbox checks, proxied by the Node server so the key stays server-side.

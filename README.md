@@ -17,26 +17,26 @@
 </p>
 
 <p>
-  <a href="https://validax.netlify.app/"><img src="https://img.shields.io/badge/Live_app-6d5ef5?style=for-the-badge&logo=netlify&logoColor=white" alt="Live app"></a>
+  <a href="https://validax.netlify.app/"><img src="https://img.shields.io/badge/Live_app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Live app"></a>
 </p>
 
-<a href="https://validax.netlify.app/"><img src="docs/images/og.png" alt="Validax: Check email syntax, DNS, reputation and mailboxes" width="100%"></a>
+<a href="https://validax.netlify.app/"><img src="assets/images/og-image.png" alt="Validax: Check email syntax, DNS, reputation and mailboxes" width="100%"></a>
 
 <p>
-  <a href="#features"><img src="https://api.iconify.design/lucide/sparkles.svg?color=%236d5ef5" width="14" height="14" alt=""> Features</a> ·
-  <a href="#setup"><img src="https://api.iconify.design/lucide/rocket.svg?color=%236d5ef5" width="14" height="14" alt=""> Setup</a> ·
-  <a href="#architecture"><img src="https://api.iconify.design/lucide/network.svg?color=%236d5ef5" width="14" height="14" alt=""> Architecture</a> ·
-  <a href="#structure"><img src="https://api.iconify.design/lucide/folder-tree.svg?color=%236d5ef5" width="14" height="14" alt=""> Structure</a> ·
-  <a href="#case-study"><img src="https://api.iconify.design/lucide/book-open.svg?color=%236d5ef5" width="14" height="14" alt=""> Case study</a> ·
-  <a href="#learnings"><img src="https://api.iconify.design/lucide/lightbulb.svg?color=%236d5ef5" width="14" height="14" alt=""> Learnings</a> ·
-  <a href="#community"><img src="https://api.iconify.design/lucide/users.svg?color=%236d5ef5" width="14" height="14" alt=""> Community</a>
+  <a href="#features"><img src="https://api.iconify.design/lucide/sparkles.svg?color=%23d97706" width="14" height="14" alt=""> Features</a> ·
+  <a href="#setup"><img src="https://api.iconify.design/lucide/rocket.svg?color=%23dc2626" width="14" height="14" alt=""> Setup</a> ·
+  <a href="#architecture"><img src="https://api.iconify.design/lucide/network.svg?color=%230284c7" width="14" height="14" alt=""> Architecture</a> ·
+  <a href="#structure"><img src="https://api.iconify.design/lucide/folder-tree.svg?color=%230d9488" width="14" height="14" alt=""> Structure</a> ·
+  <a href="#case-study"><img src="https://api.iconify.design/lucide/book-open.svg?color=%23ea580c" width="14" height="14" alt=""> Case study</a> ·
+  <a href="#learnings"><img src="https://api.iconify.design/lucide/lightbulb.svg?color=%23ca8a04" width="14" height="14" alt=""> Learnings</a> ·
+  <a href="#community"><img src="https://api.iconify.design/lucide/users.svg?color=%2316a34a" width="14" height="14" alt=""> Community</a>
 </p>
 
 </div>
 
 <a id="overview"></a>
 
-## <img src="https://api.iconify.design/lucide/info.svg?color=%236d5ef5" width="22" height="22" alt=""> Overview
+## <img src="https://api.iconify.design/lucide/info.svg?color=%230284c7" width="22" height="22" alt=""> Overview
 
 **Problem:** A form gets an email address and has no cheap way to know if it can receive mail. A plain regex accepts typos, throwaway inboxes and role accounts, and a real SMTP check costs money and needs a secret key.
 
@@ -47,23 +47,23 @@
 
 <a id="features"></a>
 
-## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%236d5ef5" width="22" height="22" alt=""> Features
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%23d97706" width="22" height="22" alt=""> Features
 
 | Feature | What you can do | What you get |
 |---|---|---|
-| <img src="https://api.iconify.design/lucide/spell-check.svg?color=%236d5ef5" width="14" height="14" alt=""> **Local rules** | Type an address | Syntax, length, role account, built-in disposable list and typo suggestion with no network call |
-| <img src="https://api.iconify.design/lucide/globe.svg?color=%236d5ef5" width="14" height="14" alt=""> **DNS records** | Run a check | MX lookup over Google DNS with Cloudflare as fallback, plus an A record fallback |
-| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%236d5ef5" width="14" height="14" alt=""> **Reputation** | Run a check | Disify first, UserCheck as fallback: disposable, role, alias, MX and domain age signals |
-| <img src="https://api.iconify.design/lucide/mail-check.svg?color=%236d5ef5" width="14" height="14" alt=""> **Deep SMTP check** | Tick "Deep mailbox check" | Mailbox acceptance, catch-all warning and bounce risk through the server proxy |
-| <img src="https://api.iconify.design/lucide/gauge.svg?color=%236d5ef5" width="14" height="14" alt=""> **Scored report** | Run a check | 0 to 100 confidence score, valid, risky or invalid verdict, copyable JSON |
-| <img src="https://api.iconify.design/lucide/database.svg?color=%236d5ef5" width="14" height="14" alt=""> **Local cache** | Repeat an address | 24 hour cache and in-flight de-duplication, so repeats cost no request and no credit |
-| <img src="https://api.iconify.design/lucide/lock.svg?color=%236d5ef5" width="14" height="14" alt=""> **Abuse guards** | Send many requests | Browser courtesy limits plus server per-IP, daily, monthly and concurrency caps |
-| <img src="https://api.iconify.design/lucide/server.svg?color=%236d5ef5" width="14" height="14" alt=""> **Hardened server** | Serve the site | CSP, nosniff, frame deny, path traversal guard, 16 KB body limit and request timeouts |
-| <img src="https://api.iconify.design/lucide/compass.svg?color=%236d5ef5" width="14" height="14" alt=""> **Friendly 404** | Open a missing page | A styled not found page with a way back, while unknown API paths still return JSON |
+| <img src="https://api.iconify.design/lucide/spell-check.svg?color=%2316a34a" width="14" height="14" alt=""> **Local rules** | Type an address | Syntax, length, role account, built-in disposable list and typo suggestion with no network call |
+| <img src="https://api.iconify.design/lucide/globe.svg?color=%230284c7" width="14" height="14" alt=""> **DNS records** | Run a check | MX lookup over Google DNS with Cloudflare as fallback, plus an A record fallback |
+| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23059669" width="14" height="14" alt=""> **Reputation** | Run a check | Disify first, UserCheck as fallback: disposable, role, alias, MX and domain age signals |
+| <img src="https://api.iconify.design/lucide/mail-check.svg?color=%230d9488" width="14" height="14" alt=""> **Deep SMTP check** | Tick "Deep mailbox check" | Mailbox acceptance, catch-all warning and bounce risk through the server proxy |
+| <img src="https://api.iconify.design/lucide/gauge.svg?color=%23d97706" width="14" height="14" alt=""> **Scored report** | Run a check | 0 to 100 confidence score, valid, risky or invalid verdict, copyable JSON |
+| <img src="https://api.iconify.design/lucide/database.svg?color=%230891b2" width="14" height="14" alt=""> **Local cache** | Repeat an address | 24 hour cache and in-flight de-duplication, so repeats cost no request and no credit |
+| <img src="https://api.iconify.design/lucide/lock.svg?color=%23dc2626" width="14" height="14" alt=""> **Abuse guards** | Send many requests | Browser courtesy limits plus server per-IP, daily, monthly and concurrency caps |
+| <img src="https://api.iconify.design/lucide/server.svg?color=%23475569" width="14" height="14" alt=""> **Hardened server** | Serve the site | CSP, nosniff, frame deny, path traversal guard, 16 KB body limit and request timeouts |
+| <img src="https://api.iconify.design/lucide/compass.svg?color=%23ea580c" width="14" height="14" alt=""> **Friendly 404** | Open a missing page | A styled not found page with a way back, while unknown API paths still return JSON |
 
 <a id="setup"></a>
 
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%236d5ef5" width="22" height="22" alt=""> Setup
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%23dc2626" width="22" height="22" alt=""> Setup
 
 **You need:** Node.js 18 or newer, npm (any recent version), and an [emailvalidation.io](https://emailvalidation.io/) account only if you want the deep SMTP check.
 
@@ -125,7 +125,7 @@ There is no build step. The page is plain HTML, CSS and JavaScript, served as fi
 
 <a id="usage"></a>
 
-## <img src="https://api.iconify.design/lucide/mouse-pointer-click.svg?color=%236d5ef5" width="22" height="22" alt=""> Usage
+## <img src="https://api.iconify.design/lucide/mouse-pointer-click.svg?color=%230d9488" width="22" height="22" alt=""> Usage
 
 1. Open the app and paste an address, or click one of the example chips.
 2. Leave "Deep mailbox check" off for free syntax, DNS and reputation checks. Tick it for the SMTP probe.
@@ -133,7 +133,7 @@ There is no build step. The page is plain HTML, CSS and JavaScript, served as fi
 
 <a id="architecture"></a>
 
-## <img src="https://api.iconify.design/lucide/network.svg?color=%236d5ef5" width="22" height="22" alt=""> Architecture
+## <img src="https://api.iconify.design/lucide/network.svg?color=%230284c7" width="22" height="22" alt=""> Architecture
 
 ```mermaid
 flowchart LR
@@ -213,7 +213,7 @@ flowchart LR
 
 <a id="structure"></a>
 
-## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%236d5ef5" width="22" height="22" alt=""> Structure
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%230d9488" width="22" height="22" alt=""> Structure
 
 ```text
 Validax-Email-Validation/
@@ -223,14 +223,10 @@ Validax-Email-Validation/
             favicon-32.png      small favicon
             favicon-180.png     Apple touch icon
             favicon-512.png     manifest and large favicon
-            logo.svg            logo export with an embedded PNG (unused)
             og-image.png        1200x630 social card
             og-image.svg        source for the social card
     css/
         global.css              layout, components and responsive rules
-    docs/
-        images/
-            og.png              social card used by this README
     javascript/
         config.js               public endpoints, limits and cache settings
         global.js               page UI, rendering and safe text output
@@ -251,7 +247,7 @@ Validax-Email-Validation/
     sitemap.xml                 public pages
 ```
 
-### <img src="https://api.iconify.design/lucide/file-code.svg?color=%236d5ef5" width="18" height="18" alt=""> Key files
+### <img src="https://api.iconify.design/lucide/file-code.svg?color=%230284c7" width="18" height="18" alt=""> Key files
 
 | File | What it does | Why it exists | How it connects |
 |---|---|---|---|
@@ -264,19 +260,19 @@ Validax-Email-Validation/
 
 <a id="tech-stack"></a>
 
-## <img src="https://api.iconify.design/lucide/layers.svg?color=%236d5ef5" width="22" height="22" alt=""> Tech stack
+## <img src="https://api.iconify.design/lucide/layers.svg?color=%23ea580c" width="22" height="22" alt=""> Tech stack
 
 | Tool | Role |
 |---|---|
-| <img src="https://api.iconify.design/simple-icons/html5.svg?color=%236d5ef5" width="18" height="18" alt=""> **HTML5** | Page markup and metadata |
-| <img src="https://api.iconify.design/simple-icons/css.svg?color=%236d5ef5" width="18" height="18" alt=""> **CSS** | One stylesheet with the responsive layout |
-| <img src="https://api.iconify.design/simple-icons/javascript.svg?color=%236d5ef5" width="18" height="18" alt=""> **JavaScript** | Validation engine and UI, no framework |
-| <img src="https://api.iconify.design/simple-icons/nodedotjs.svg?color=%236d5ef5" width="18" height="18" alt=""> **Node.js** | HTTP server, API proxy and tests |
-| <img src="https://api.iconify.design/simple-icons/netlify.svg?color=%236d5ef5" width="18" height="18" alt=""> **Netlify** | Public static hosting at validax.netlify.app |
+| <img src="https://api.iconify.design/logos/html-5.svg" width="18" height="18" alt=""> **HTML5** | Page markup and metadata |
+| <img src="https://api.iconify.design/logos/css-3.svg" width="18" height="18" alt=""> **CSS** | One stylesheet with the responsive layout |
+| <img src="https://api.iconify.design/logos/javascript.svg" width="18" height="18" alt=""> **JavaScript** | Validation engine and UI, no framework |
+| <img src="https://api.iconify.design/logos/nodejs-icon.svg" width="18" height="18" alt=""> **Node.js** | HTTP server, API proxy and tests |
+| <img src="https://api.iconify.design/logos/netlify-icon.svg" width="18" height="18" alt=""> **Netlify** | Public static hosting at validax.netlify.app |
 
 <a id="how-it-works"></a>
 
-## <img src="https://api.iconify.design/lucide/workflow.svg?color=%236d5ef5" width="22" height="22" alt=""> How it works
+## <img src="https://api.iconify.design/lucide/workflow.svg?color=%230891b2" width="22" height="22" alt=""> How it works
 
 1. **Local rules:** `index.html` collects the address, and `validation.js` runs `checkSyntax` and `localChecks` before any network call, so obvious typos cost nothing.
 2. **DNS and reputation:** `lookupMx` asks Google DNS over HTTPS, falls back to Cloudflare and then to an A record. In parallel, `lookupReputation` tries Disify first and UserCheck second.
@@ -285,7 +281,7 @@ Validax-Email-Validation/
 
 <a id="case-study"></a>
 
-## <img src="https://api.iconify.design/lucide/book-open.svg?color=%236d5ef5" width="22" height="22" alt=""> Case study
+## <img src="https://api.iconify.design/lucide/book-open.svg?color=%23ea580c" width="22" height="22" alt=""> Case study
 
 **Context:** An open source (MIT) email validation tool by Muhammad Tanveer Abbas, published on GitHub and deployed on Netlify.
 
@@ -307,7 +303,7 @@ Validax-Email-Validation/
 
 <a id="learnings"></a>
 
-## <img src="https://api.iconify.design/lucide/lightbulb.svg?color=%236d5ef5" width="22" height="22" alt=""> Learnings
+## <img src="https://api.iconify.design/lucide/lightbulb.svg?color=%23ca8a04" width="22" height="22" alt=""> Learnings
 
 | Challenge | What I learned | What I would change |
 |---|---|---|
@@ -317,7 +313,7 @@ Validax-Email-Validation/
 
 <a id="deployment"></a>
 
-## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%236d5ef5" width="22" height="22" alt=""> Deployment
+## <img src="https://api.iconify.design/lucide/cloud-upload.svg?color=%230284c7" width="22" height="22" alt=""> Deployment
 
 The public site is static on Netlify at https://validax.netlify.app/. The deep check needs `server.js` on a host that runs Node.js 18 or newer, with the variables from Setup.
 
@@ -330,7 +326,7 @@ Then check:
 
 <a id="limitations"></a>
 
-## <img src="https://api.iconify.design/lucide/triangle-alert.svg?color=%236d5ef5" width="22" height="22" alt=""> Limitations
+## <img src="https://api.iconify.design/lucide/triangle-alert.svg?color=%23d97706" width="22" height="22" alt=""> Limitations
 
 1. The public Netlify deploy is static only, so `/api/verify` returns 404 there and the deep SMTP check is unavailable.
 2. The deep check depends on the emailvalidation.io key and monthly quota. When the quota is gone, deep checks fail while free checks keep working.
@@ -340,26 +336,26 @@ Then check:
 
 <a id="contributing"></a>
 
-## <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%236d5ef5" width="22" height="22" alt=""> Contributing
+## <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%2316a34a" width="22" height="22" alt=""> Contributing
 
 Make one focused change per pull request and run `npm run check` and `npm test` first. Report security issues privately to muhammadtanveerabbas.dev@gmail.com.
 
 <a id="license"></a>
 
-## <img src="https://api.iconify.design/lucide/scale.svg?color=%236d5ef5" width="22" height="22" alt=""> License
+## <img src="https://api.iconify.design/lucide/scale.svg?color=%23475569" width="22" height="22" alt=""> License
 
 Released under the MIT license. See [LICENSE](LICENSE).
 
 <a id="community"></a>
 
-## <img src="https://api.iconify.design/lucide/users.svg?color=%236d5ef5" width="22" height="22" alt=""> Community
+## <img src="https://api.iconify.design/lucide/users.svg?color=%2316a34a" width="22" height="22" alt=""> Community
 
-<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation"><img src="https://api.iconify.design/lucide/star.svg?color=%236d5ef5" width="14" height="14" alt=""> Star the repo</a> ·
-<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/issues"><img src="https://api.iconify.design/lucide/message-circle.svg?color=%236d5ef5" width="14" height="14" alt=""> Feature requests</a> ·
-<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/releases"><img src="https://api.iconify.design/lucide/rocket.svg?color=%236d5ef5" width="14" height="14" alt=""> Releases</a> ·
-<a href="https://muhammadtanveerabbas.vercel.app"><img src="https://api.iconify.design/lucide/globe.svg?color=%236d5ef5" width="14" height="14" alt=""> Website</a> ·
-<a href="https://tanveer-resume.netlify.app"><img src="https://api.iconify.design/lucide/file-text.svg?color=%236d5ef5" width="14" height="14" alt=""> Resume</a> ·
-<a href="https://github.com/MuhammadTanveerAbbas"><img src="https://api.iconify.design/mdi/github.svg?color=%236d5ef5" width="14" height="14" alt=""> GitHub</a> ·
-<a href="https://x.com/m_tanveerabbas"><img src="https://api.iconify.design/simple-icons/x.svg?color=%236d5ef5" width="14" height="14" alt=""> X</a> ·
-<a href="https://linkedin.com/in/muhammadtanveerabbas"><img src="https://api.iconify.design/mdi/linkedin.svg?color=%236d5ef5" width="14" height="14" alt=""> LinkedIn</a> ·
-<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/pulls"><img src="https://api.iconify.design/lucide/code.svg?color=%236d5ef5" width="14" height="14" alt=""> Contribute</a>
+<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation"><img src="https://api.iconify.design/lucide/star.svg?color=%23eab308" width="14" height="14" alt=""> Star the repo</a> ·
+<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/issues"><img src="https://api.iconify.design/lucide/message-circle.svg?color=%230284c7" width="14" height="14" alt=""> Feature requests</a> ·
+<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/releases"><img src="https://api.iconify.design/lucide/rocket.svg?color=%23dc2626" width="14" height="14" alt=""> Releases</a> ·
+<a href="https://muhammadtanveerabbas.vercel.app"><img src="https://api.iconify.design/lucide/globe.svg?color=%230d9488" width="14" height="14" alt=""> Website</a> ·
+<a href="https://tanveer-resume.netlify.app"><img src="https://api.iconify.design/lucide/file-text.svg?color=%23ea580c" width="14" height="14" alt=""> Resume</a> ·
+<a href="https://github.com/MuhammadTanveerAbbas"><img src="https://api.iconify.design/logos/github-icon.svg" width="14" height="14" alt=""> GitHub</a> ·
+<a href="https://x.com/m_tanveerabbas"><img src="https://api.iconify.design/simple-icons/x.svg?color=%23000000" width="14" height="14" alt=""> X</a> ·
+<a href="https://linkedin.com/in/muhammadtanveerabbas"><img src="https://api.iconify.design/logos/linkedin-icon.svg" width="14" height="14" alt=""> LinkedIn</a> ·
+<a href="https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation/pulls"><img src="https://api.iconify.design/lucide/code.svg?color=%2316a34a" width="14" height="14" alt=""> Contribute</a>

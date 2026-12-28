@@ -338,7 +338,7 @@ Then check:
 
 ## <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%2316a34a" width="22" height="22" alt=""> Contributing
 
-Make one focused change per pull request and run `npm run check` and `npm test` first. Report security issues privately to muhammadtanveerabbas.dev@gmail.com.
+Make one focused change per pull request and run `npm run check` and `npm test` first. Report security issues privately to muhammadtanveerabbas.contact@gmail.com.
 
 <a id="license"></a>
 
